@@ -2,7 +2,7 @@
 You can fit classification and regression problems from the `mlr` package and analyse possible interaction effects in the Shiny dasbhoard.
 
 For quickstart we take the popular Boston Housing data, where we want to predict the median housing price in Boston.
-```
+```{r}
 head(boston)
 ```
 
