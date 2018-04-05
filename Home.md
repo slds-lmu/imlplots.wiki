@@ -17,5 +17,5 @@ The `imlplots` package must be used together with the `mlr` package, for more in
 We provide three examples for introducing `imlplots`
 
 * [Quickstart](https://github.com/juliafried/imlplots/wiki/Quickstart)
-* [`imlplots` for regression tasks]()
+* [`imlplots` for regression tasks](https://github.com/juliafried/imlplots/wiki/imlplotsForRegression)
 * [`imlplots` for classification tasks]()
