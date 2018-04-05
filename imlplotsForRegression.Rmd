@@ -112,13 +112,13 @@ The sub-tab `Scatterplot` shows the filtered and unfiltered scatterplot between 
 
 In the `Data` tab we filtered for a high value of burned area and selected three individual observations.
 
-```{r echo=FALSE, out.width='100%'}
+```{r echo=FALSE, out.width='80%'}
 knitr::include_graphics('pictures/plots1.PNG')
 ```
 
 The filtered data scatterplot shows the selected high area values and also the three individual observations (in red).
 
-```{r echo=FALSE, out.width='100%'}
+```{r echo=FALSE, out.width='80%'}
 knitr::include_graphics('pictures/plots2.PNG')
 ```
 

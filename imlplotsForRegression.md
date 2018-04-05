@@ -94,11 +94,11 @@ The third tab `Plots` shows the IML plot in full screen via the sub-tab `Zoomed 
 
 In the `Data` tab we filtered for a high value of burned area and selected three individual observations.
 
-<img src="pictures/plots1.PNG" width="100%" />
+<img src="pictures/plots1.PNG" width="80%" />
 
 The filtered data scatterplot shows the selected high area values and also the three individual observations (in red).
 
-<img src="pictures/plots2.PNG" width="100%" />
+<img src="pictures/plots2.PNG" width="80%" />
 
 The unfiltered data scatterplot shows all data points and also the three individual observations (in red).
 

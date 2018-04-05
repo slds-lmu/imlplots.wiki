@@ -15,49 +15,28 @@ library(png)
 library(grid)
 ```
 
-You can fit classification and regression problems from the `mlr` package and analyse possible interaction effects in the Shiny dasbhoard.
+For the classification example only the differences to the regression example will be explained.
+We use the titanic data set from [kaggle](https://www.kaggle.com/c/titanic) for this example.
 
-For quickstart we take the popular Boston Housing data, where we want to predict the median housing price in Boston.
-```{r head boston}
-head(boston)
-```
-
-For using `imlplots` Shiny dashboard, three input arguments need to be specified
-
-* `data` - the input data
-* `task`- the learning task
-* `models` - one or several trained models
-
-We create a regression task with `medv` as target variable.
-The task structure is determined by `mlr` package.
-```{r}
-boston.task = makeRegrTask(data = boston, target = "medv")
-```
-
-The `imlplots` dashboard allows the comparison of multiple learning algorithms, therefore we fit two different models - first a random forest and second a SVM.
-```{r mod boston}
-rf.mod = train("regr.randomForest", boston.task)
-glm.mod = train("regr.glm", boston.task)
-```
-
-The input for the Shiny app is a list of learners.
-```{r mod list boston}
-mod.list = list(rf.mod, glm.mod)
-```
-
-Now the Shiny app can be used.
-```{r boston imlplots, eval=FALSE}
-imlplots(data = boston, task = boston.task, models = mod.list)
-```
-
-## Code for Copy & Paset
+Again we create a task. This time we only fit one random forest. Afterwards we open the app.
 ```{r, eval=FALSE}
-boston.task = makeRegrTask(data = boston, target = "medv")
+titanic.task = makeClassifTask(data = titanic, target = "Survived")
+titanic.rf = train("classif.randomForest", titanic.task)
+imlplots(data = titanic, task = titanic.task, titanic.rf)
+```
 
-rf.mod = train("regr.randomForest", boston.task)
-glm.mod = train("regr.glm", boston.task)
+This time it is useful to select `plotly` in the `Select graphics package` dropdown.
 
-mod.list = list(rf.mod, glm.mod)
+```{r echo=FALSE, out.width='100%'}
+knitr::include_graphics('pictures/settings6.PNG')
+```
 
-imlplots(data = boston, task = boston.task, models = mod.list)
+This allows you to deselect single classes to increase the visability of individual lines, which is very useful for ICE plot.
+
+```{r echo=FALSE, out.width='80%'}
+knitr::include_graphics('pictures/settings7.PNG')
+```
+
+```{r echo=FALSE, out.width='80%'}
+knitr::include_graphics('pictures/settings8.PNG')
 ```
