@@ -9,8 +9,8 @@ Naming conventions:
 
 Shiny conventions:
 
-- always store inputs as reactive values before using them in a reactive context
-- reactive programming can get messy, as data streams are asynchronous. Ensure that a function receives the right inputs before executing, e.g. waiting that the UI has finished rendering and providing the right values, by using the `req` function.
+- Always store inputs as reactive values before using them in a reactive context
+- Reactive programming can get messy, because data streams are asynchronous. Ensure that a function receives the right inputs before executing, e.g. waiting for the UI to finish rendering and providing an appropriate value, by using the `req` function.
 
 ```
 observeEvent({
