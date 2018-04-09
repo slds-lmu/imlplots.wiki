@@ -4,17 +4,84 @@ editor_options:
   chunk_output_type: console
 ---
 
+# imlplots: interpretable machine learning plots
+`imlplots ` is an R package that provides an interactive Shiny dashboard for three kinds of Interpretable Machine Learning (IML) plots
+ 
+* Partial Dependence Plots (PDP)
+* Individual Conditional Expectation (ICE) plots
+* Accumulated Local Effect (ALE) plots
+
 ```{r global_options, include=FALSE}
 library(knitr)
 opts_chunk$set(echo=TRUE, warning=FALSE, message=FALSE)
 set.seed(42)
 library(imlplots)
-
-library(mlr)
 library(png)
 library(grid)
 ```
 
+# Installation 
+The package can be installed directly from github with devtools
+```{r iml package, eval=TRUE, results='hide'}
+# install.packages("devtools")
+devtools::install_github('juliafried/imlplots')
+library(imlplots)
+```
+
+# Quickstart
+You can fit classification and regression problems from the `mlr` package and analyse possible interaction effects in the Shiny dasbhoard.
+
+For quickstart we take the popular Boston Housing data, where we want to predict the median housing price in Boston.
+```{r head boston}
+head(boston)
+```
+
+For using `imlplots` Shiny dashboard, three input arguments need to be specified
+
+* `data` - the input data
+* `task`- the learning task
+* `models` - one or several trained models
+
+We create a regression task with `medv` as target variable.
+The task structure is determined by `mlr` package.
+```{r}
+boston.task = makeRegrTask(data = boston, target = "medv")
+```
+
+The `imlplots` dashboard allows the comparison of multiple learning algorithms, therefore we fit two different models - first a random forest and second a SVM.
+```{r mod boston}
+rf.mod = train("regr.randomForest", boston.task)
+glm.mod = train("regr.glm", boston.task)
+```
+
+The input for the Shiny app is a list of learners.
+```{r mod list boston}
+mod.list = list(rf.mod, glm.mod)
+```
+
+Now the Shiny app can be used.
+```{r boston imlplots, eval=FALSE}
+imlplots(data = boston, task = boston.task, models = mod.list)
+```
+
+## Code for Copy & Paste
+```{r, eval=FALSE}
+library(imlplots)
+
+boston.task = makeRegrTask(data = boston, target = "medv")
+
+rf.mod = train("regr.randomForest", boston.task)
+glm.mod = train("regr.glm", boston.task)
+
+mod.list = list(rf.mod, glm.mod)
+
+imlplots(data = boston, task = boston.task, models = mod.list)
+```
+
+
+# Further Examples
+
+## IML Plots for Regression Tasks
 To show how you can use the `imlplots` Shiny app for regression tasks we use fire data, where the burned area of forests due to fires should be analyzed. 
 
 ```{r head fire}
@@ -107,6 +174,14 @@ Please keep in mind, that the ALE plot has a different y-axis than the PDP and I
 knitr::include_graphics('pictures/settings5.PNG')
 ```
 
+For ALE plots you can swith between two `ALE Plot Mode`s. The `Main Effets` mode allows you to select one variable of interest and shows its interaction effect.
+The `Second Order Effects` setting allows to select another `ALE interaction variable` and therefore shows the effect for this extra variable too.
+If you select `plotly` as graphics package, the second order effects ALE plot will be a 3D plot.
+
+```{r echo=FALSE, out.width='100%'}
+knitr::include_graphics('pictures/ale3d.PNG')
+```
+
 The third tab `Plots` shows the IML plot in full screen via the sub-tab `Zoomed plot`.
 The sub-tab `Scatterplot` shows the filtered and unfiltered scatterplot between the `variable of interest` and the `target` variable of the model.
 
@@ -132,6 +207,8 @@ knitr::include_graphics('pictures/learner1.PNG')
 
 ### Code for Copy & Paste
 ```{r, eval=FALSE}
+library(imlplots)
+
 fire.task = makeRegrTask(data = fire, target = "area")
 
 fire.rf = train("regr.randomForest", fire.task)
@@ -142,3 +219,49 @@ fire.models = list(fire.rf, fire.lm, fire.glm)
 
 imlplots(data = fire, task = fire.task, models = fire.models)
 ```
+
+## IML Plots for Classification Tasks
+
+For the classification example only the differences to the regression example will be explained.
+We use the titanic data set from [kaggle](https://www.kaggle.com/c/titanic) for this example.
+
+Again we create a task. This time we only fit one random forest. Afterwards we open the app.
+```{r, eval=FALSE}
+titanic.task = makeClassifTask(data = titanic, target = "Survived")
+titanic.rf = train("classif.randomForest", titanic.task)
+imlplots(data = titanic, task = titanic.task, titanic.rf)
+```
+
+This time it is useful to select `plotly` in the `Select graphics package` dropdown.
+
+```{r echo=FALSE, out.width='100%'}
+knitr::include_graphics('pictures/settings6.PNG')
+```
+
+This allows you to deselect single classes to increase the visability of individual lines, which is very useful for ICE plot.
+
+```{r echo=FALSE, out.width='80%'}
+knitr::include_graphics('pictures/settings7.PNG')
+```
+
+```{r echo=FALSE, out.width='80%'}
+knitr::include_graphics('pictures/settings8.PNG')
+```
+
+### Code for Copy & Paste
+```{r, eval=FALSE}
+library(imlplots)
+
+titanic.task = makeClassifTask(data = titanic, target = "Survived")
+
+titanic.rf = train("classif.randomForest", titanic.task)
+
+imlplots(data = titanic, task = titanic.task, titanic.rf)
+```
+
+# References
+
+* [PDP and ICE plots](https://arxiv.org/pdf/1309.6392.pdf)
+* [mmpf R package](https://github.com/zmjones/mmpf)
+* [ALE plots](https://arxiv.org/abs/1612.08468)
+* [ALE R package](https://cran.r-project.org/web/packages/ALEPlot/index.html)
