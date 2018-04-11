@@ -8,14 +8,9 @@ imlplots: interpretable machine learning plots
 -   Individual Conditional Expectation (ICE) plots
 -   Accumulated Local Effect (ALE) plots
 
-Installation
-============
-
-The package can be installed directly from github with devtools
+Load the `imlplots` package.
 
 ``` r
-# install.packages("devtools")
-devtools::install_github('juliafried/imlplots')
 library(imlplots)
 ```
 
@@ -25,16 +20,21 @@ IML Plots for Regression Tasks
 To show how you can use the `imlplots` Shiny app for regression tasks we use fire data, where the burned area of forests due to fires should be analyzed.
 
 ``` r
-head(fire)
+print(summarizeColumns(fire)[, -c(5, 6, 7)], digits = 4)
 ```
 
-    ##   month day FFMC  DMC    DC  ISI temp RH wind rain area
-    ## 1     3   5 86.2 26.2  94.3  5.1  8.2 51  6.7  0.0    0
-    ## 2    10   2 90.6 35.4 669.1  6.7 18.0 33  0.9  0.0    0
-    ## 3    10   6 90.6 43.7 686.9  6.7 14.6 33  1.3  0.0    0
-    ## 4     3   5 91.7 33.3  77.5  9.0  8.3 97  4.0  0.2    0
-    ## 5     3   7 89.3 51.3 102.2  9.6 11.4 99  1.8  0.0    0
-    ## 6     8   7 92.3 85.3 488.0 14.7 22.2 29  5.4  0.0    0
+    ##     name    type na      mean  min    max nlevs
+    ## 1  month  factor  0        NA  1.0  184.0    12
+    ## 2    day  factor  0        NA 54.0   95.0     7
+    ## 3   FFMC numeric  0  90.64468 18.7   96.2     0
+    ## 4    DMC numeric  0 110.87234  1.1  291.3     0
+    ## 5     DC numeric  0 547.94004  7.9  860.6     0
+    ## 6    ISI numeric  0   9.02166  0.0   56.1     0
+    ## 7   temp numeric  0  18.88917  2.2   33.3     0
+    ## 8     RH integer  0  44.28820 15.0  100.0     0
+    ## 9   wind numeric  0   4.01760  0.4    9.4     0
+    ## 10  rain numeric  0   0.02166  0.0    6.4     0
+    ## 11  area numeric  0  12.84729  0.0 1090.8     0
 
 The target variable is `area`, which is between 0.00 and 1090.84 ha.
 
@@ -51,19 +51,20 @@ We create a regression task with target variable `area`.
 fire.task = makeRegrTask(data = fire, target = "area")
 ```
 
-Next we train some `mlr` models and create a list of models. Note: The order in your model list will determine the model order in the Shiny dashboard.
+Next we train several `mlr` models and save them in a list of models. Note: The order in your model list will determine the model order in the Shiny dashboard.
 
 ``` r
 fire.rf = train("regr.randomForest", fire.task)
 fire.glm = train("regr.glm", fire.task)
+fire.lm = train("regr.lm", fire.task)
 
-fire.models = list(fire.rf, fire.glm)
+mod.list = list(fire.rf, fire.glm, fire.lm)
 ```
 
 No we can open the `imlplots` Shiny app.
 
 ``` r
-imlplots(data = fire, task = fire.task, models = fire.models)
+imlplots(data = fire, task = fire.task, models = mod.list)
 ```
 
 The Shiny dashboard contains four tabs
@@ -139,26 +140,45 @@ The fourth tab `Learner summary` shows the currently selected learner summary. I
 library(imlplots)
 
 fire.task = makeRegrTask(data = fire, target = "area")
-
 fire.rf = train("regr.randomForest", fire.task)
-fire.lm = train("regr.lm", fire.task)
-fire.glm = train("regr.glm", fire.task)
 
-fire.models = list(fire.rf, fire.lm, fire.glm)
-
-imlplots(data = fire, task = fire.task, models = fire.models)
+imlplots(data = fire, task = fire.task, models = fire.rf)
 ```
 
 IML Plots for Classification Tasks
 ==================================
 
-For the classification example only the differences to the regression example will be explained. We use the titanic data set from [kaggle](https://www.kaggle.com/c/titanic) for this example.
-
-Again we create a task. This time we only fit one random forest. Afterwards we open the app.
+For the classification example only the differences to the regression example will be explained. We use the titanic data set, where the aim is to predict the survival chance.
 
 ``` r
+print(summarizeColumns(titanic)[, -c(5, 6, 7)], digits = 4)
+```
+
+    ##        name    type na    mean      min    max nlevs
+    ## 1    Pclass integer  0  2.2949   1.0000    3.0     0
+    ## 2  Survived integer  0  0.3820   0.0000    1.0     0
+    ## 3       Sex  factor  0      NA 466.0000  843.0     2
+    ## 4       Age numeric  0 29.5032   0.1667   80.0     0
+    ## 5     Sibsp integer  0  0.4989   0.0000    8.0     0
+    ## 6     Parch integer  0  0.3850   0.0000    9.0     0
+    ## 7      Fare numeric  0 33.2811   0.0000  512.3     0
+    ## 8  Embarked  factor  0      NA   2.0000  914.0     4
+    ## 9    farePp numeric  0 20.5090   0.0000  512.3     0
+    ## 10     deck  factor  0      NA   1.0000 1014.0     9
+    ## 11 portside  factor  0      NA 110.0000 1059.0     3
+
+Again we create a task and fit a random forest.
+
+``` r
+library(imlplots)
+
 titanic.task = makeClassifTask(data = titanic, target = "Survived")
 titanic.rf = train("classif.randomForest", titanic.task)
+```
+
+Next we open the Shiny dashboard.
+
+``` r
 imlplots(data = titanic, task = titanic.task, titanic.rf)
 ```
 
