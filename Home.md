@@ -209,6 +209,8 @@ This allows you to deselect single classes to increase the visability of individ
 
 <img src="pictures/settings8.PNG" width="80%" />
 
+Please note that there is no second-order ALE plot for classification tasks.
+
 ### Code for Copy & Paste
 
 ``` r
