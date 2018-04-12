@@ -56,9 +56,9 @@ Next we train several `mlr` models and save them in a list of models. Note: The 
 ``` r
 fire.rf = train("regr.randomForest", fire.task)
 fire.glm = train("regr.glm", fire.task)
-fire.lm = train("regr.lm", fire.task)
+fire.svm = train("regr.svm", fire.task)
 
-mod.list = list(fire.rf, fire.glm, fire.lm)
+mod.list = list(fire.rf, fire.glm, fire.svm)
 ```
 
 No we can open the `imlplots` Shiny app.
@@ -153,11 +153,13 @@ The fourth tab `Learner Summary` shows the currently selected learner summary. I
 ``` r
 library(imlplots)
 
+fire.task = makeRegrTask(data = fire, target = "area")
+
 fire.rf = train("regr.randomForest", fire.task)
 fire.glm = train("regr.glm", fire.task)
-fire.lm = train("regr.lm", fire.task)
+fire.svm = train("regr.svm", fire.task)
 
-mod.list = list(fire.rf, fire.glm, fire.lm)
+mod.list = list(fire.rf, fire.glm, fire.svm)
 
 imlplots(data = fire, task = fire.task, models = mod.list)
 ```
@@ -172,8 +174,8 @@ print(summarizeColumns(titanic)[, -c(5, 6, 7)], digits = 4)
 ```
 
     ##        name    type na    mean      min    max nlevs
-    ## 1    Pclass integer  0  2.2949   1.0000    3.0     0
-    ## 2  Survived integer  0  0.3820   0.0000    1.0     0
+    ## 1    Pclass  factor  0      NA 277.0000  709.0     3
+    ## 2  Survived  factor  0      NA 500.0000  809.0     2
     ## 3       Sex  factor  0      NA 466.0000  843.0     2
     ## 4       Age numeric  0 29.5032   0.1667   80.0     0
     ## 5     Sibsp integer  0  0.4989   0.0000    8.0     0
